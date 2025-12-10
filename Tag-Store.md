@@ -88,59 +88,78 @@ Tags are stored in the GitHub repository:
 
 ### Structure
 
+Each tag has its own folder with the same name as the tag:
+
 ```
 tag-store/
-├── tags.json           # Tag catalog
-├── python/             # Python tags
-├── javascript/         # JavaScript tags
-├── java/              # Java tags
-└── groovy/            # Groovy tags
+├── tag-store.json      # Tag catalog
+├── hello_world/        # Example tag folder
+│   └── hello_world.py  # Tag implementation
+├── base62_encode/
+│   └── base62_encode.py
+└── pretty_json/
+    └── pretty_json.js
 ```
 
 ### Catalog Format
 
-The `tags.json` file contains:
+The `tag-store.json` file contains an array of tag definitions:
+
 ```json
-{
-  "tags": [
-    {
-      "name": "tag_name",
-      "author": "username",
-      "language": "python",
-      "description": "What the tag does",
-      "file": "python/tag_name.py"
-    }
-  ]
-}
+[
+  {
+    "tagName": "base62_encode",
+    "description": "Performs a base62 encode.",
+    "author": "H1v0lt4g3",
+    "numberOfArgs": 0,
+    "language": "Python"
+  },
+  {
+    "tagName": "hello_world",
+    "description": "An example tag that shows the JSON structure.",
+    "author": "hackvertor",
+    "numberOfArgs": 2,
+    "argument1": "strHello",
+    "argument1Type": "String",
+    "argument1Default": "Hello world",
+    "argument2": "intTest",
+    "argument2Type": "Number",
+    "argument2Default": "1337",
+    "language": "Python"
+  }
+]
 ```
+
+For tags with arguments, add fields for each argument:
+- `argument1`, `argument1Type`, `argument1Default`
+- `argument2`, `argument2Type`, `argument2Default`
+
+Argument types can be: `String` or `Number`
 
 ## Contributing Tags
 
-### Guidelines
+### Rules of Submission
 
-Before submitting:
+Before submitting, ensure you follow these rules:
 
-1. **Test thoroughly**: Ensure tag works correctly
-2. **Write clear description**: Explain what it does and when to use it
-3. **Document arguments**: Explain any parameters
-4. **Handle errors**: Include error handling
-5. **Keep it focused**: One purpose per tag
+1. **One tag per pull request**: Only submit one tag per pull request
+2. **Single file only**: There should only be one file with your code - you cannot import multiple files
+3. **Naming convention**: Create a folder with your tag name, and the file inside should also have the same name (e.g., `my_tag/my_tag.py`)
+4. **Author property**: The author property must reflect your GitHub username
+5. **No obfuscation**: Any form of obfuscated code will be rejected
+6. **No malicious code**: Malicious code submissions are prohibited
+7. **Test first**: You must test your tag before submission
 
 ### Submission Process
 
-1. Fork the Hackvertor repository
-2. Add your tag file to appropriate language folder
-3. Update `tags.json` with tag metadata
-4. Create a pull request
-5. Wait for review and merge
-
-### Code Quality
-
-Tags should:
-- Be well-formatted
-- Include error handling
-- Not contain malicious code
-- Work with standard Hackvertor inputs
+1. Create and test your custom tag in Hackvertor
+2. Use "Export to tag store" feature from the tag editor
+3. Fork the Hackvertor repository
+4. Add your tag's JSON data to `tag-store.json`
+5. Create a folder in `tag-store/` with your tag name
+6. Add your code file inside with the same name and appropriate extension
+7. Submit a pull request
+8. Wait for review (approval may take some time)
 
 ## Security Considerations
 
@@ -237,18 +256,30 @@ Some commonly used tags from the store:
 4. **Test extensively**: Verify with various inputs
 5. **Keep it simple**: Single-purpose tags are more useful than complex ones
 
-### Example Template
+### Example: hello_world Tag
+
+The `hello_world` tag demonstrates the structure. Here's the JSON entry in `tag-store.json`:
+
+```json
+{
+  "tagName": "hello_world",
+  "description": "An example tag that shows the JSON structure.",
+  "author": "hackvertor",
+  "numberOfArgs": 2,
+  "argument1": "strHello",
+  "argument1Type": "String",
+  "argument1Default": "Hello world",
+  "argument2": "intTest",
+  "argument2Type": "Number",
+  "argument2Default": "1337",
+  "language": "Python"
+}
+```
+
+And the implementation file at `tag-store/hello_world/hello_world.py`:
 
 ```python
-# Tag: my_useful_tag
-# Description: Does something useful with the input
-# Author: your_username
-# Arguments: arg1 (string) - Description of argument
-
-try:
-    # Your transformation logic
-    result = do_something(input, arg1)
-    output = result
-except Exception as e:
-    output = "Error: " + str(e)
+output = input + strHello + str(intTest)
 ```
+
+Note: The `input` variable contains the tag input, argument variables (like `strHello` and `intTest`) are automatically available based on your JSON definition, and you assign the result to `output`.
