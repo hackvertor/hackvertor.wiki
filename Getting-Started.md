@@ -4,11 +4,11 @@ This guide will help you get started with Hackvertor in Burp Suite.
 
 ## Installation
 
-1. Download the Hackvertor JAR file from the [releases page](https://github.com/hackvertor/hackvertor/releases)
-2. In Burp Suite, go to **Extensions** > **Installed**
-3. Click **Add**
-4. Select the Hackvertor JAR file
-5. Click **Next** to install
+1. In order to use Hackvertor you need to open Burp Suite.
+2. Click the Extender tab
+3. Click the BApp store tab inside the Extender tab
+4. Search for Hackvertor and scroll down and click Hackvertor
+5. Then click install on the right
 
 ## The Hackvertor Interface
 
