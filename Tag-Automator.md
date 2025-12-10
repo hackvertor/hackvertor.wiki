@@ -74,70 +74,95 @@ Select which Burp tools the rule applies to:
 
 ## Rule Examples
 
-### Example 1: Add Authorization Header
+### Example 1: JWT Decoder
 
-**Name:** Add Bearer Token
-
-**Type:** HTTP Handler
-
-**Analysis:** Request
-
-**Modification:**
-```python
-# Add or update Authorization header
-headers = request.headers()
-token = "eyJhbGciOiJIUzI1NiIs..."
-request.withHeader("Authorization", "Bearer " + token)
-```
-
-### Example 2: Base64 Encode Body
-
-**Name:** Base64 Encode Request Body
+**Name:** jwt
 
 **Type:** Context Menu
 
-**Analysis:** Request
+**Contexts:** Request
+
+**Tool:** Repeater
+
+**Analysis:**
+```python
+import re
+
+_jwt = re.compile(r'eyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*')
+
+def find_positions(text):
+    positions = ["{},{}".format(m.start(), m.end()) for m in _jwt.finditer(text)]
+    return ";".join(positions)
+
+output = find_positions(input)
+```
 
 **Modification:**
 ```python
-import base64
-body = request.bodyToString()
-encoded = base64.b64encode(body.encode()).decode()
-request.withBody(encoded)
+def wrap(input):
+    parts = input.split(".")
+    if len(parts) != 3:
+        return input
+    header, payload, _ = parts
+    decoded_header = convert("<@d_base64url>" + header + "</@d_base64url>")
+    decoded_payload = convert("<@d_base64url>" + payload + "</@d_base64url>")
+    return "<@base64url>{}</@base64url>.<@base64url>{}</@base64url>.".format(decoded_header,decoded_payload,_)
+
+output = wrap(input)
 ```
 
-### Example 3: Decode Response
+### Example 2: Set a Variable to Response
 
-**Name:** Auto-decode Base64 Response
+**Name:** Set a variable to response
 
-**Type:** HTTP Handler
+**Type:** HTTP
 
-**Analysis:** Response
+**Contexts:** Response
+
+**Tool:** Repeater
+
+**Analysis:**
+```python
+output = "0," + str(len(input))
+```
 
 **Modification:**
 ```python
-import base64
-body = response.bodyToString()
-try:
-    decoded = base64.b64decode(body).decode()
-    response.withBody(decoded)
-except:
-    pass  # Keep original if not valid base64
+def wrap(input):
+    return "<@set_response(true)>{}</@set_response>".format(input)
+output = wrap(input)
 ```
 
-### Example 4: URL Parameter Encoding
+### Example 3: Calling AI to Crack a Hash
 
-**Name:** Encode URL Parameters
+**Name:** Calling AI cracking a hash
 
 **Type:** Context Menu
 
-**Analysis:** Request
+**Contexts:** Request
+
+**Tool:** Repeater
+
+**Analysis:**
+```python
+import re
+
+hashes = re.compile(r'[a-f0-9]{32}')
+
+def find_positions(text):
+    positions = ["{},{}".format(m.start(), m.end()) for m in hashes.finditer(text)]
+    return ";".join(positions)
+
+output = find_positions(input)
+```
 
 **Modification:**
 ```python
-# Custom URL parameter encoding logic
-import urllib.parse
-# Process specific parameters
+temp = "1.0"
+prompt = "Crack this hash"
+
+decoded = convert("<@ai('" + temp + "','" + prompt + "','" + executionKey + "')>" + input + "</@ai>")
+output = "<@md5>" + decoded + "</@md5>"
 ```
 
 ## Managing Rules
