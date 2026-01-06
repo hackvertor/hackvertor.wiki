@@ -65,7 +65,7 @@ Create your own tags using scripting languages:
 
 ## Version
 
-Current version: **v2.2.33** (November 2025)
+Current version: **v2.2.38** (January 2026)
 
 ## Support
 

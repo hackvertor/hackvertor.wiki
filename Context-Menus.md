@@ -36,15 +36,16 @@ Sends the current request or selected text to a new Hackvertor tab.
 
 **Use case:** Start working with a request in Hackvertor's full interface.
 
-### Send Response Body to Hackvertor
+### Send Response to Hackvertor
 
-Sends the response body to Hackvertor for analysis.
+Sends response content to Hackvertor for analysis.
 
 **Location:** Main menu level (only on responses)
 
 **Behavior:**
 - Opens new Hackvertor tab
-- Response body is pasted into input
+- If text is selected, sends selected text
+- If no selection, sends entire response body
 - Wrapped in auto-decode tags
 
 ### Apply Tag Automation
@@ -241,7 +242,7 @@ Submenus for each tag category.
 ```
 Right-click → Extensions → Hackvertor
 ├── Send to Hackvertor
-├── Send response body to Hackvertor (responses only)
+├── Send response to Hackvertor (responses only)
 ├── Apply Tag Automation ►
 │   └── [Your automation rules]
 ├── Insert last tag

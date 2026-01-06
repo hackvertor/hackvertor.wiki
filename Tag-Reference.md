@@ -57,6 +57,7 @@ Tags for encoding data into various formats.
 | `utf7` | UTF-7 encode with exclusion pattern | `<@utf7('[A-Za-z0-9]')>Hello!</@utf7>` → `Hello+ACE-` |
 | `quoted_printable` | Quoted-printable encode | `<@quoted_printable>test=</@quoted_printable>` |
 | `js_string` | JavaScript string escape | `<@js_string>Hello"World</@js_string>` → `Hello\"World` |
+| `json_escape` | JSON string escape | `<@json_escape>Hello"World</@json_escape>` → `Hello\"World` |
 | `to_charcode` | Character codes | `<@to_charcode>ABC</@to_charcode>` |
 | `php_chr` | PHP chr() format | `<@php_chr>test</@php_chr>` |
 | `php_non_alpha` | PHP non-alphanumeric | `<@php_non_alpha>code</@php_non_alpha>` |
@@ -91,6 +92,7 @@ Tags for decoding data back to original format. Most start with `d_`.
 |-----|-------------|---------|
 | `d_utf7` | UTF-7 decode | `<@d_utf7>+AKM-</@d_utf7>` → `£` |
 | `d_js_string` | JavaScript string unescape | `<@d_js_string>Hello\"World</@d_js_string>` |
+| `json_unescape` | JSON string unescape | `<@json_unescape>Hello\"World</@json_unescape>` |
 | `d_css_escapes` | CSS unescape | `<@d_css_escapes>\000041</@d_css_escapes>` → `A` |
 | `d_octal_escapes` | Octal unescape | `<@d_octal_escapes>\101</@d_octal_escapes>` → `A` |
 | `hex2ascii` | Hex to ASCII | `<@hex2ascii>414243</@hex2ascii>` → `ABC` |
@@ -245,6 +247,8 @@ String manipulation functions.
 | `unique` | - | Remove duplicates | `<@unique>aabbcc</@unique>` |
 | `split_join` | split, join | Split and rejoin | `<@split_join(',','-')>a,b,c</@split_join>` → `a-b-c` |
 | `from_charcode` | - | Char codes to string | `<@from_charcode>65,66,67</@from_charcode>` → `ABC` |
+| `pretty_json` | - | Format JSON with indentation | `<@pretty_json>{"a":1}</@pretty_json>` |
+| `json2form` | - | Convert JSON to form data | `<@json2form>{"a":"1","b":"2"}</@json2form>` → `a=1&b=2` |
 
 ### Whitespace
 
@@ -329,6 +333,8 @@ Data compression and decompression.
 | `bzip2_decompress` | - | Bzip2 decompression |
 | `brotli_decompress` | - | Brotli decompression |
 | `zlib` | - | Zlib compression |
+| `zlib_compress` | - | Zlib compression |
+| `zipfile` | filename | Create ZIP archive | `<@zipfile('test.txt')>content</@zipfile>` |
 
 ---
 
@@ -393,6 +399,20 @@ Conditional logic in transformations.
 |-----|-----------|-------------|
 | `timestamp` | - | Current Unix timestamp |
 | `date` | format, timezone | Formatted date |
+| `totp` | secret, digits, period, algorithm | Generate TOTP code |
+
+Example:
+```
+<@totp('JBSWY3DPEHPK3PXP',6,30,'SHA1')></@totp>
+```
+
+---
+
+## Network Tags
+
+| Tag | Arguments | Description |
+|-----|-----------|-------------|
+| `ip` | format | Generate/format IP addresses |
 
 ---
 
