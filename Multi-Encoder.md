@@ -8,6 +8,8 @@ The Multi Encoder is an advanced Hackvertor feature that allows you to explore m
 2. Right-click and choose **Multi Encoder** (or press Ctrl+Alt+M)
 3. The Multi Encoder window opens with your selected text
 
+**Note:** Multi Encoder fully supports Burp Suite's dark theme, including Early Adopter (EA) builds. The v2.2.42 update improved dark theme UI compatibility.
+
 ## Interface Overview
 
 ### Main Components
@@ -53,9 +55,10 @@ The Multi Encoder is an advanced Hackvertor feature that allows you to explore m
 
 ### Adding Layers
 
-- Click the **+** tab to add a new layer
+- Click the **+** button to add a new layer
 - Each layer applies its selected tags to the previous layer's output
 - Transformations chain: Layer 1 → Layer 2 → Layer 3 → ...
+- Layer buttons use a wrapped layout that adapts to window size
 
 ### Selecting Tags
 
@@ -90,6 +93,10 @@ html_entities → base64: Jmx0O3NjcmlwdCZndDthbGVydCgx...
 
 ## Category Controls
 
+### Category Filter Checkboxes
+
+Use the category filter checkboxes to quickly enable or disable tag categories. The filter applies to the output preview, showing only transformations using selected categories.
+
 ### Tag Categories
 
 Enable/disable categories using checkboxes:
@@ -117,7 +124,7 @@ Some categories are disabled by default for safety:
 - **System**: System commands
 - **Languages**: Code execution (Python, JS, etc.)
 
-Enable these only when needed and understand the security implications.
+Enable these only when needed and understand the security implications. Dangerous categories require explicit confirmation before being shown.
 
 ## Limits and Performance
 

@@ -138,7 +138,7 @@ Uses AI to analyze and learn encoding patterns.
 
 ### Smart Decode (Ctrl+Alt+D)
 
-Automatically detects and decodes selected text.
+Automatically detects and decodes selected text. In v2.2.42, the "smart decode" and "super decode" features were merged into this single unified action for a streamlined experience.
 
 **Location:** Main menu level
 
@@ -148,9 +148,11 @@ Automatically detects and decodes selected text.
 
 **Behavior:**
 - Analyzes selected text
-- Identifies encoding (Base64, URL, hex, etc.)
+- Identifies encoding (Base64, URL, hex, deflate, base32, etc.)
 - Wraps with appropriate decode tags
 - Handles multiple encoding layers
+- Detects compressed headers (e.g., gzip, deflate)
+- Uses stricter matching rules for better accuracy
 
 **Example:**
 Select: `SGVsbG8gV29ybGQ=`
