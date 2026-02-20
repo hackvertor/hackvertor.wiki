@@ -30,8 +30,23 @@ Hackvertor appears as a tab option in message editors.
 - Convert tags before sending
 - View converted output (optional)
 - Edit requests with tags
+- Per-tab history (separate from global history)
 
 **Settings:** Enable "Show output in message editor" to see conversion results.
+
+### Conversion History
+
+Hackvertor maintains conversion history at two levels:
+
+**Per-Tab History:**
+- Each message editor tab has its own history
+- Navigate with history buttons in the editor
+- Preserved within the session
+
+**Global History:**
+- Accessible in the main Hackvertor tab
+- Shared across all operations
+- Tab states persist in project files
 
 ### Context Menus
 

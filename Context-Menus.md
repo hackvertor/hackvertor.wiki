@@ -36,6 +36,17 @@ Sends the current request or selected text to a new Hackvertor tab.
 
 **Use case:** Start working with a request in Hackvertor's full interface.
 
+### Send Selection to Hackvertor
+
+Sends only the selected text to Hackvertor. Available for both requests and responses.
+
+**Location:** Main menu level (requires text selection)
+
+**Behavior:**
+- Opens new Hackvertor tab with selected text
+- Works on both request and response selections
+- Useful for quickly analyzing specific portions of data
+
 ### Send Response to Hackvertor
 
 Sends response content to Hackvertor for analysis.
@@ -244,6 +255,7 @@ Submenus for each tag category.
 ```
 Right-click → Extensions → Hackvertor
 ├── Send to Hackvertor
+├── Send selection to Hackvertor (when text selected)
 ├── Send response to Hackvertor (responses only)
 ├── Apply Tag Automation ►
 │   └── [Your automation rules]

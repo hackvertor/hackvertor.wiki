@@ -58,6 +58,7 @@ Tags for encoding data into various formats.
 | `quoted_printable` | Quoted-printable encode | `<@quoted_printable>test=</@quoted_printable>` |
 | `js_string` | JavaScript string escape | `<@js_string>Hello"World</@js_string>` → `Hello\"World` |
 | `json_escape` | JSON string escape | `<@json_escape>Hello"World</@json_escape>` → `Hello\"World` |
+| `json_string_escape` | JSON string escape (alias) | `<@json_string_escape>Hello"World</@json_string_escape>` → `Hello\"World` |
 | `to_charcode` | Character codes | `<@to_charcode>ABC</@to_charcode>` |
 | `php_chr` | PHP chr() format | `<@php_chr>test</@php_chr>` |
 | `php_non_alpha` | PHP non-alphanumeric | `<@php_non_alpha>code</@php_non_alpha>` |

@@ -167,6 +167,10 @@ The output preview shows all transformation combinations:
 - Use the copy button to copy selected result
 - "Copy all" copies all variants
 
+### Repeater Tab Naming
+
+When you send a Multi Encoder result to Repeater, the first layer tag name is used as the Repeater tab name for easy identification.
+
 ### Result Format
 
 Each result shows:
