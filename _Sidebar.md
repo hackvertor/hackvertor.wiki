@@ -11,6 +11,7 @@
 
 **Features**
 - [Custom Tags](Custom-Tags)
+- [Jigsaw Mode](Jigsaw-Mode)
 - [Multi Encoder](Multi-Encoder)
 - [Tag Automator](Tag-Automator)
 - [Tag Store](Tag-Store)

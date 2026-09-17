@@ -21,6 +21,8 @@ Hackvertor context menus are available in:
 2. Navigate to **Extensions** > **Hackvertor**
 3. Choose from available options
 
+**Shortcut labels:** menu items show the hotkey combination that is currently configured. If you change the hotkey modifier in **Settings > Hotkeys** (v2.2.65), the labels on this page read Ctrl+Shift+D, Ctrl+Shift+Alt+D and so on instead of Ctrl+Alt+D. See [Keyboard Shortcuts](Keyboard-Shortcuts).
+
 ## Context Menu Options
 
 ### Send to Hackvertor
@@ -164,6 +166,7 @@ Automatically detects and decodes selected text. In v2.2.42, the "smart decode" 
 - Handles multiple encoding layers
 - Detects compressed headers (e.g., gzip, deflate)
 - Uses stricter matching rules for better accuracy
+- Decodes base64 split across several lines, common in SMTP and email bodies (v2.2.52-v2.2.54)
 
 **Example:**
 Select: `SGVsbG8gV29ybGQ=`

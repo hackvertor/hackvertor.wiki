@@ -67,6 +67,15 @@ When enabled, Hackvertor shows "Popular tags" in context menus based on your usa
 | **Sort tag categories** | On | Alphabetically sort tags within categories |
 | **Auto-convert clipboard** | Off | Automatically process clipboard content when switching tabs |
 | **Show output in message editor** | Off | Display output panel in message editor tabs |
+| **Attempt to undo common UTF-8 mojibake in WebSocket text payloads** | Off | Reverse double-encoding when binary data is treated as text |
+
+### Hotkeys
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Hotkey modifier** | Ctrl+Alt | Modifier used by all Hackvertor hotkeys - Ctrl+Alt, Ctrl+Shift or Ctrl+Shift+Alt |
+
+Added in v2.2.65. Reload the extension to apply a change. Useful on Windows, where AltGr reports itself as Ctrl+Alt and so fires Hackvertor hotkeys while typing diacritics. See [Keyboard Shortcuts](Keyboard-Shortcuts) for the full list and the one key that changes with the modifier.
 
 ### System
 

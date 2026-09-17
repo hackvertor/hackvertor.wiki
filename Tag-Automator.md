@@ -60,9 +60,11 @@ A descriptive name shown in menus and the rule list.
 
 #### Modification
 Python code that performs the transformation. Available variables:
-- `request` - The HTTP request object
-- `response` - The HTTP response object (if analyzing response)
+- `request` - The Montoya `HttpRequest` object
+- `response` - The Montoya `HttpResponse` object (if analyzing response)
 - Access headers, body, and other request components
+
+Since v2.2.51 these objects are passed into the interpreter for every language, so rule code (and any custom tag it calls) can read the live message. Both are `None` when there is no message behind the conversion, so check before using them. See [Custom Tags](Custom-Tags) for the full list of variables available to tag code.
 
 #### Contexts
 Select which Burp tools the rule applies to:

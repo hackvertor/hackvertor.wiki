@@ -10,10 +10,11 @@ Hackvertor adds a main tab to Burp Suite's interface.
 
 **Features:**
 - Multiple workspace tabs
-- Input/output conversion panels
+- Input/output conversion panels, in [Jigsaw mode](Jigsaw-Mode) or Tag mode
 - Tag category buttons
 - History navigation
 - Find and replace
+- A **What's new** tab listing recently added features (v2.2.67)
 
 **Access:** Click the "Hackvertor" tab in Burp's main tab bar.
 
@@ -112,8 +113,9 @@ Global keyboard shortcuts.
 
 | Shortcut | Action |
 |----------|--------|
-| Ctrl+Alt+C | Convert tags |
+| Ctrl+Alt+H | Convert tags |
 | Ctrl+Alt+D | Smart decode |
+| Ctrl+Shift+V | Smart paste |
 | Ctrl+Alt+F | Find tag |
 | Ctrl+Alt+I | Insert last tag |
 | Ctrl+Alt+M | Multi Encoder |
@@ -123,6 +125,32 @@ Global keyboard shortcuts.
 | Ctrl+Alt+A | Tag Automator |
 | Ctrl+Alt+S | Settings |
 | Ctrl+Alt+T | Tag store |
+
+The Ctrl+Alt modifier is configurable under **Settings > Hotkeys** (v2.2.65). See [Keyboard Shortcuts](Keyboard-Shortcuts).
+
+### Bambdas
+
+Hackvertor exposes its conversion engine to Burp's Bambdas, so you can convert tags from a Custom Action, a Proxy/Logger filter, or an HTTP match-and-replace Bambda.
+
+**Getting the snippet:** Hackvertor menu > **Copy Bambda code to clipboard** (v2.2.46), then paste it into your Bambda.
+
+**How it works:** the extension publishes two shared functions as system properties while it is loaded:
+
+| System property | Type | Purpose |
+|-----------------|------|---------|
+| `hackvertor.convert` | `Function<String,String>` | Converts a string containing Hackvertor tags |
+| `hackvertor.getTagExecutionKey` | `Supplier<String>` | Returns the current code execution key |
+
+```java
+var hackvertorConvert = (java.util.function.Function) System.getProperties().get("hackvertor.convert");
+var hackvertorGetTagExecutionKey = (java.util.function.Supplier) System.getProperties().get("hackvertor.getTagExecutionKey");
+if(hackvertorConvert != null && hackvertorGetTagExecutionKey != null) {
+  var executionKey = (String) hackvertorGetTagExecutionKey.get();
+  logging().logToOutput(hackvertorConvert.apply("<@base64>test</@base64>"));
+}
+```
+
+The copied snippet includes commented examples for `auto_decode`, `auto_decode_no_decrypt`, `auto_decode_partial` and a code execution tag. Both properties are removed when the extension unloads, so always null-check them.
 
 ## Tool-Specific Behavior
 
@@ -233,6 +261,8 @@ Hackvertor adapts to Burp Suite's theme:
 - FlatLaf - Burp Dark
 
 UI elements automatically adjust colors and styling.
+
+**Fonts:** the input and output areas use the font configured in Burp rather than a hardcoded one (v2.2.45), so changing Burp's font settings changes Hackvertor's editors too.
 
 ## API Support
 

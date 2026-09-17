@@ -108,6 +108,101 @@ User: YWRtaW4=
 Pass: cGFzc3dvcmQ=
 ```
 
+## Tag Expressions
+
+Added in v2.2.65, the `check` tag runs any built-in or custom tag against its input and returns `true` or `false`. Combine checks with `&&` and `||`, and negate them with `!`, to make a conversion conditional.
+
+```
+<@check('isJson','exec_key')>{"a":1}</@check> && <@base64>foo</@base64>
+→ Zm9v
+```
+
+### The check Tag
+
+```
+<@check(tag_name,'exec_key')>input</@check>
+```
+
+| Argument | Description |
+|----------|-------------|
+| tag name | The built-in or custom tag to run against the input |
+| exec key | The code execution key (see [Custom Tags](Custom-Tags)) |
+
+The tag name only needs quoting if it contains an underscore, because a bare tag argument cannot contain one:
+
+```
+<@check('is_admin','exec_key')>...</@check>   quoted, has an underscore
+<@check(isJson,'exec_key')>...</@check>       bare is fine
+```
+
+Two predicates ship with it:
+
+| Tag | Returns true when |
+|-----|-------------------|
+| `<@isJson>` | The input is a JSON object or array |
+| `<@isNumeric>` | The input is a decimal number, with optional sign, fraction and exponent |
+
+Any custom tag that outputs `true` or `false` works as a predicate too. Custom tag arguments fall back to their defaults when called through `check`.
+
+### Operators
+
+| Expression | Output |
+|------------|--------|
+| `A && B` | `B` when `A` is truthy, otherwise `A` |
+| `A \|\| B` | `A` when `A` is truthy, otherwise `B` |
+| `!A` | Inverts a check |
+
+Rules to remember:
+
+- **Falsy** means an empty output, the text `false`, or an operand that threw an error
+- `&&` binds tighter than `||`, so `A || B && C` means `A || (B && C)`
+- Evaluation **short circuits** - an operand that cannot change the outcome never runs, so a tag that would error is skipped
+- A boolean result (a bare check, or a negation) renders as **nothing**, like a boolean in JSX
+- Whitespace around operators is optional
+
+```
+<@check(isJson,'exec_key')>{}</@check> && It is JSON
+→ It is JSON
+
+!<@check(isJson,'exec_key')>nope</@check> && Not JSON
+→ Not JSON
+```
+
+### One Expression per Line
+
+An expression ends at a line break, so a document can hold one expression per line:
+
+```
+<@check(isJson,'exec_key')>{}</@check> && That is JSON
+!<@check(isJson,'exec_key')>blah</@check> && That is not JSON
+```
+
+A line that ends on an operator continues onto the next line:
+
+```
+<@check(isJson,'exec_key')>{}</@check> &&
+<@base64>foo</@base64>
+→ Zm9v
+```
+
+### Operators Stay Literal Without a check Tag
+
+Operators are only treated as operators when a `check` tag is present, so existing payloads containing `&&`, `||` or `!` keep working unchanged:
+
+```
+<@base64>foo</@base64> && <@md5>x</@md5>
+→ Zm9v && 9dd4e461268c8034f5c8564e155c67a6
+```
+
+The same applies inside another tag's content - `<@base64>a && b</@base64>` encodes the operators as text.
+
+Expressions also work inside other tags:
+
+```
+<@base64><@check(isJson,'exec_key')>{}</@check> && foo</@base64>
+→ Zm9v
+```
+
 ## Variables
 
 ### Setting Variables

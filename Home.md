@@ -8,6 +8,7 @@ Welcome to the Hackvertor documentation! Hackvertor is a Burp Suite extension th
 - [Tag Syntax](Tag-Syntax)
 - [Tag Reference](Tag-Reference)
 - [Custom Tags](Custom-Tags)
+- [Jigsaw Mode](Jigsaw-Mode)
 - [Multi Encoder](Multi-Encoder)
 - [Tag Automator](Tag-Automator)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
@@ -39,6 +40,15 @@ Chain transformations by nesting tags:
 <@urlencode_all><@base64>payload</@base64></@urlencode_all>
 ```
 
+### Jigsaw Mode
+Build conversions by dragging tag pieces together instead of typing tags. See [Jigsaw Mode](Jigsaw-Mode).
+
+### Tag Expressions
+Make a conversion conditional with the `check` tag:
+```
+<@check(isJson,'exec_key')>{}</@check> && <@base64>foo</@base64>
+```
+
 ### 20+ Tag Categories
 - Encoding (Base64, Hex, URL, HTML entities, etc.)
 - Decoding (reverse of all encoding operations)
@@ -62,10 +72,24 @@ Create your own tags using scripting languages:
 - Message editor tabs
 - Intruder payload processors
 - HTTP handler for automatic tag processing
+- Bambda snippet exposing the conversion engine to Custom Actions and filters
 
 ## Version
 
-Current version: **v2.2.45** (February 2026)
+Current version: **v2.2.67** (September 2026)
+
+### Recently Added
+
+| Version | Feature |
+|---------|---------|
+| v2.2.67 | **What's new** tab in the Hackvertor UI |
+| v2.2.65 | [Tag expressions](Tag-Syntax) with the `check`, `isJson` and `isNumeric` tags |
+| v2.2.65 | [Configurable hotkey modifier](Keyboard-Shortcuts) |
+| v2.2.61 | [Jigsaw mode](Jigsaw-Mode) for building conversions by dragging pieces |
+| v2.2.57 | [Smart paste](Keyboard-Shortcuts) in the UI and Repeater |
+| v2.2.52-54 | Smarter base64 detection, including base64 split over multiple lines |
+| v2.2.51 | `request` and `response` objects available to [custom tag code](Custom-Tags) |
+| v2.2.46 | [Copy Bambda code to clipboard](Burp-Integration) |
 
 ## Support
 

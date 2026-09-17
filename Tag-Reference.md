@@ -376,7 +376,7 @@ Store and retrieve values.
 | Tag | Arguments | Description |
 |-----|-----------|-------------|
 | `context_request` | - | Get full request |
-| `context_body` | - | Get request body |
+| `context_body` | - | Get request body (tags inside the body are converted, v2.2.51) |
 | `context_url` | component | URL parts ($protocol, $host, $path, $query, $port) |
 | `context_header` | name | Get header value |
 | `context_param` | name | Get parameter value |
@@ -391,6 +391,30 @@ Conditional logic in transformations.
 |-----|-----------|-------------|
 | `if_regex` | pattern, true_val, false_val | If regex matches |
 | `if_not_regex` | pattern, true_val, false_val | If regex doesn't match |
+
+---
+
+## Condition Tags
+
+Predicates for tag expressions, added in v2.2.65. See [Tag Syntax](Tag-Syntax) for the full expression rules.
+
+| Tag | Arguments | Description |
+|-----|-----------|-------------|
+| `check` | tag name, exec key | Runs the named built-in or custom tag against the input and returns `true` or `false` |
+| `isJson` | none | True when the input is a JSON object or array |
+| `isNumeric` | none | True when the input is a decimal number, with an optional sign, fraction and exponent |
+
+Combine checks with `&&` and `||`, and negate them with `!`:
+
+```
+<@check(isJson,'exec_key')>{"a":1}</@check> && <@base64>foo</@base64>
+→ Zm9v
+
+<@isNumeric>-1.5</@isNumeric>
+→ true
+```
+
+`check` needs the code execution key because the tag it runs may be a custom tag. Operators are only treated as operators when a `check` tag is present, so payloads that contain `&&` or `!` as text are unaffected.
 
 ---
 
@@ -452,8 +476,8 @@ System operations. Requires code execution key.
 | Tag | Arguments | Description |
 |-----|-----------|-------------|
 | `read_url` | exec_key | Fetch URL content |
-| `read_file` | exec_key | Read file from disk |
-| `system` | exec_key | Execute system command |
+| `read_file` | filepath, charset, enabled, exec_key | Read file from disk (charset defaults to ISO-8859-1 since v2.2.45, so binary files survive unchanged) |
+| `system` | cmd, enabled, exec_key | Execute system command |
 
 ---
 

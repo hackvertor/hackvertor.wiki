@@ -63,7 +63,29 @@ Common issues:
 
 ### What is Smart Decode?
 
-Smart Decode (Ctrl+Alt+D) automatically detects encoding and wraps selected text with appropriate decode tags. It handles multiple encoding layers.
+Smart Decode (Ctrl+Alt+D) automatically detects encoding and wraps selected text with appropriate decode tags. It handles multiple encoding layers, including base64 split over several lines.
+
+### What is Smart Paste?
+
+Smart Paste (Ctrl+Shift+V, v2.2.57) runs the same detection on your clipboard and inserts the decoded result at the caret. It works in the Hackvertor tab and in Repeater. There is also a **Smart Paste** button in the Hackvertor tab.
+
+### What is Jigsaw mode?
+
+Jigsaw mode (v2.2.61) replaces the input area with a board of tag pieces you drag together, instead of typing tags. It is the default; switch to **Tag mode** with the dropdown above the input if you prefer typing, and the choice is remembered. See [Jigsaw Mode](Jigsaw-Mode).
+
+### How do I make a conversion conditional?
+
+Use the `check` tag with `&&`, `||` and `!` (v2.2.65):
+
+```
+<@check(isJson,'exec_key')>{}</@check> && <@base64>foo</@base64>
+```
+
+`check` runs any built-in or custom tag as a predicate. Operators only become operators when a `check` tag is present, so existing payloads containing `&&` are unaffected. See [Tag Syntax](Tag-Syntax).
+
+### Can I use Hackvertor tags in a Bambda?
+
+Yes. Hackvertor menu > **Copy Bambda code to clipboard** gives you a snippet that calls the conversion engine from a Custom Action, filter or match-and-replace Bambda. See [Burp Integration](Burp-Integration).
 
 ### What is Multi Encoder?
 
@@ -178,6 +200,10 @@ The execution key from another session is invalid. Click "Rehydrate Tags" to upd
 2. Check for conflicts with other extensions
 3. Try using menu alternatives
 4. Restart Burp Suite
+
+### Hackvertor hotkeys fire while I'm typing
+
+On Windows, AltGr reports itself as Ctrl+Alt, so keyboard layouts that type diacritics with AltGr trigger the Hackvertor hotkeys. Change **Hotkey modifier** under Settings > Hotkeys to Ctrl+Shift or Ctrl+Shift+Alt and reload the extension (v2.2.65).
 
 ## Comparison
 

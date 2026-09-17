@@ -43,6 +43,36 @@ Your custom tag code has access to these variables:
 | `input` | The text content inside your tag |
 | `output` | Set this to your result |
 | Argument names | Any arguments defined for your tag |
+| `request` | The current Burp `HttpRequest`, when there is one |
+| `response` | The current Burp `HttpResponse`, when there is one |
+| `executionKey` | The current code execution key |
+| `hackvertor` | The Hackvertor instance |
+
+### Request and Response Objects
+
+Since v2.2.51 the Montoya `request` and `response` objects are passed into custom tag code in every language, so a tag can read the message it is running against rather than going through the `context_*` tags:
+
+```python
+# Python: pull a header off the live request
+output = request.headerValue("Host") if request else ""
+```
+
+```javascript
+// JavaScript: length of the response body
+output = response ? String(response.body().length()) : "0";
+```
+
+Both are `null`/`None` when Hackvertor is converting text that has no message behind it, such as typing in the Hackvertor tab, so check before using them. This is what makes request and response data available to [Tag Automator](Tag-Automator) rules.
+
+### Custom Tags as Conditions
+
+A custom tag that outputs `true` or `false` can be used as a predicate by the `check` tag, letting you build conditional payloads:
+
+```
+<@check('my_predicate','exec_key')>input</@check> && <@base64>payload</@base64>
+```
+
+Arguments fall back to their defaults when a tag is called through `check`. See [Tag Syntax](Tag-Syntax) for the expression rules.
 
 ## Examples by Language
 
